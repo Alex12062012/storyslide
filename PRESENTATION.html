@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Narrateur Visuel - Présentation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1410 0%, #2a1f1a 100%);
+            color: #f4efe4;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 4rem;
+            padding: 3rem 0;
+            background: rgba(244, 239, 228, 0.05);
+            border-radius: 20px;
+        }
+        
+        h1 {
+            font-size: 4rem;
+            color: #d4af37;
+            text-shadow: 3px 3px 0 #8b2e2e;
+            margin-bottom: 1rem;
+            letter-spacing: 3px;
+        }
+        
+        .subtitle {
+            font-size: 1.5rem;
+            color: #e8dcc8;
+            font-style: italic;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .feature-card {
+            background: linear-gradient(135deg, #3d5e3f 0%, #2a4a2c 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 3px solid #d4af37;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-card h2 {
+            color: #d4af37;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .feature-card .icon {
+            font-size: 2.5rem;
+        }
+        
+        .feature-card ul {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature-card li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .feature-card li:before {
+            content: "⚔️";
+            position: absolute;
+            left: 0;
+        }
+        
+        .tech-stack {
+            background: rgba(139, 46, 46, 0.3);
+            padding: 2rem;
+            border-radius: 15px;
+            margin: 3rem 0;
+            border: 2px solid #8b2e2e;
+        }
+        
+        .tech-stack h2 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            font-size: 2rem;
+        }
+        
+        .tech-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        
+        .tech-badge {
+            background: #2a1810;
+            color: #d4af37;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            border: 2px solid #d4af37;
+            font-weight: bold;
+        }
+        
+        .deployment {
+            background: linear-gradient(135deg, #8b2e2e 0%, #6b1e1e 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            margin: 3rem 0;
+            border: 3px solid #d4af37;
+        }
+        
+        .deployment h2 {
+            color: #d4af37;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .deployment-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .step {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 15px;
+        }
+        
+        .step-number {
+            font-size: 3rem;
+            color: #d4af37;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+        
+        .step h3 {
+            color: #f4efe4;
+            margin-bottom: 1rem;
+        }
+        
+        .cta {
+            text-align: center;
+            margin: 4rem 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            background: #d4af37;
+            color: #2a1810;
+            text-decoration: none;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            border: 3px solid #2a1810;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(212, 175, 55, 0.6);
+        }
+        
+        .screenshots {
+            margin: 4rem 0;
+        }
+        
+        .screenshots h2 {
+            color: #d4af37;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .screenshot-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+        }
+        
+        .screenshot {
+            background: rgba(244, 239, 228, 0.1);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border: 2px solid #d4af37;
+        }
+        
+        .screenshot h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, #3d5e3f, #2a4a2c);
+            height: 300px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            margin-top: 4rem;
+            border-top: 2px solid #d4af37;
+        }
+        
+        footer p {
+            color: #e8dcc8;
+            font-size: 1.2rem;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1 class="floating">🎲 NARRATEUR VISUEL 🎲</h1>
+            <p class="subtitle">L'outil ultime pour vos aventures RPG en présentiel</p>
+        </header>
+        
+        <section class="features">
+            <div class="feature-card">
+                <h2><span class="icon">🎭</span> Création de Partie</h2>
+                <ul>
+                    <li>Narrateur et multiples joueurs</li>
+                    <li>Avatars personnalisés</li>
+                    <li>Profils éditables</li>
+                    <li>Notes de personnages</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h2><span class="icon">🗺️</span> Système de Slides</h2>
+                <ul>
+                    <li>Navigation 4 directions</li>
+                    <li>Ajout dynamique de salles</li>
+                    <li>8 fonds thématiques</li>
+                    <li>Salle Boss & Trésor</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h2><span class="icon">🎨</span> Bibliothèque</h2>
+                <ul>
+                    <li>30+ templates inclus</li>
+                    <li>Armes, monstres, objets</li>
+                    <li>Végétation & effets</li>
+                    <li>Glisser-déposer facile</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h2><span class="icon">🎲</span> Roue du Hasard</h2>
+                <ul>
+                    <li>Jets de dés configurables</li>
+                    <li>Animation visuelle</li>
+                    <li>Min/Max personnalisable</li>
+                    <li>Résultat instantané</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h2><span class="icon">✏️</span> Zones de Texte</h2>
+                <ul>
+                    <li>Texte libre déplaçable</li>
+                    <li>Notes, PV, descriptions</li>
+                    <li>Attachement aux éléments</li>
+                    <li>Édition en temps réel</li>
+                </ul>
+            </div>
+            
+            <div class="feature-card">
+                <h2><span class="icon">💾</span> Sauvegarde</h2>
+                <ul>
+                    <li>Export JSON local</li>
+                    <li>Import de parties</li>
+                    <li>Toutes les données préservées</li>
+                    <li>Portabilité totale</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section class="tech-stack">
+            <h2>🛠️ Technologies Utilisées</h2>
+            <div class="tech-list">
+                <span class="tech-badge">HTML5</span>
+                <span class="tech-badge">CSS3</span>
+                <span class="tech-badge">JavaScript ES6+</span>
+                <span class="tech-badge">Node.js</span>
+                <span class="tech-badge">Express</span>
+                <span class="tech-badge">Vanilla JS</span>
+                <span class="tech-badge">Responsive Design</span>
+            </div>
+        </section>
+        
+        <section class="deployment">
+            <h2>🚀 Déploiement sur Render en 3 Étapes</h2>
+            <div class="deployment-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Push sur GitHub</h3>
+                    <p>Créez un dépôt et poussez le code</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Connecter à Render</h3>
+                    <p>Liez votre dépôt GitHub à Render</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Déployer</h3>
+                    <p>Render détecte tout automatiquement !</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="screenshots">
+            <h2>📸 Aperçus de l'Interface</h2>
+            <div class="screenshot-grid">
+                <div class="screenshot">
+                    <h3>Écran de Configuration</h3>
+                    <div class="screenshot-placeholder">🎭</div>
+                </div>
+                <div class="screenshot">
+                    <h3>Terrain de Jeu Principal</h3>
+                    <div class="screenshot-placeholder">🗺️</div>
+                </div>
+                <div class="screenshot">
+                    <h3>Bibliothèque de Templates</h3>
+                    <div class="screenshot-placeholder">⚔️</div>
+                </div>
+                <div class="screenshot">
+                    <h3>Panneau des Personnages</h3>
+                    <div class="screenshot-placeholder">👥</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta">
+            <a href="public/index.html" class="btn">🎮 Lancer l'Application</a>
+        </section>
+        
+        <footer>
+            <p>✨ Créé avec passion pour les maîtres de jeu ✨</p>
+            <p>🎲 Que vos dés roulent toujours en votre faveur 🎲</p>
+        </footer>
+    </div>
+</body>
+</html>
